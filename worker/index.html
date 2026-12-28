@@ -2735,6 +2735,11 @@
             URL.revokeObjectURL(url);
           }
 
+          // User code (often LLM-written) sets root.style.position (for
+          // example to "relative"), and this breaks the editor layout. Remove
+          // the inline value so the stylesheet value applies again.
+          root.style.position = "";
+
           if (!module) {
             return;
           }
